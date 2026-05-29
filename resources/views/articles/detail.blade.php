@@ -10,10 +10,12 @@
 				Category: <b>{{ $article->category->name }}</b>
 			</div>
 			<p class="card-text">{{ $article->body }}</p>
+			@auth
 			<a class="btn btn-warning"
 				href="{{ url("/articles/delete/$article->id") }}">
 				Delete
 			</a>
+			@endauth
 		</div>
 	</div>
 
@@ -23,15 +25,26 @@
 		</li>
 		@foreach ($article->comments as $comment)
 		<li class="list-group-item">
+			@auth
+			<a href="{{ url("/comments/delete/$comment->id") }}"
+				class="btn-close float-end">
+			</a>
+			@endauth
 			{{ $comment->content }}
+			<div class="small mt-2">
+				By <b>{{ $comment->user->name }}</b>,
+				{{ $comment->created_at->diffForHumans() }}
+			</div>
 		</li>
 		@endforeach
 	</ul>
 
+	@auth
 	<form action="{{ url("/comments/add") }}" method="POST">
 		<input type="hidden" name="article_id" value="{{ $article->id }}">
 		<textarea name="content" class="form-control mb-2" placeholder="New Comment"></textarea>
 		<input type="submit" value="Add Comment" class="btn btn-secondary">
 	</form>
+	@endauth
 </div>
 @endsection
